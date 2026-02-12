@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DharmaPath - Mantras</title>
+
+  <!-- SAME CSS AS INDEX/LIBRARY -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ONLY MANTRAS STYLES -->
+  <link rel="stylesheet" href="mantras.css">
+</head>
+
+<body>
+
+<!-- HEADER (SAME AS index.html) -->
+<header class="header">
+  <div class="logo">
+    <img src="images/om.png" class="om-icon" alt="Om Logo">
+    <span class="site-name">DHARMAPATH</span>
+  </div>
+
+  <div class="icons">
+    <span>🛒</span>
+  </div>
+</header>
+
+<!-- ORANGE LINE BELOW HEADER -->
+<div class="top-line"></div>
+
+<!-- MAIN LAYOUT (SAME AS index.html) -->
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="index.html">🏠 Home</a>
+    <a href="library.html">📚 Library</a>
+    <a class="active" href="mantras.html">📿 Mantras</a>
+    <a href="stotras.html">🕉️ Stotras & Chalisa</a>
+    <a href="store.html">⚔️ Yoddha Store</a>
+    <a href="more.html">☰ More</a>
+  </aside>
+
+  <!-- VERTICAL ORANGE LINE -->
+  <div class="side-line"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <h1 class="mantras-title">Mantras</h1>
+
+    <div class="accordion">
+
+      <!-- 1) VISHNU -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Vishnu Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Vishnu Mool Mantra (विष्णु मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ नमोः नारायणाय ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Om Namo Bhagavate Vasudevaya (ॐ नमो भगवते वासुदेवाय)</h3>
+            <p class="mantra-text">ॐ नमोः भगवते वासुदेवाय ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Vishnu Gayatri Mantra (विष्णु गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ नारायणाय विद्महे ।<br>
+              वासुदेवाय धीमहि ।<br>
+              तन्नो विष्णुः प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Shantakaram Bhujagashayanam (शान्ताकारं भुजगशयनं)</h3>
+            <p class="mantra-text">
+              शान्ताकारं भुजगशयनं पद्मनाभं सुरेशम् ।<br>
+              विश्वाधारं गगनसदृशं मेघवर्णं शुभाङ्गम् ।<br>
+              लक्ष्मीकान्तं कमलनयनं योगिभिर्ध्यानगम्यम् ।<br>
+              वन्दे विष्णुं भवभयहरं सर्वलोकैकनाथम् ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2) MAHADEV -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Mahadev Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Mahadev Mool Mantra (महादेव मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ नमः शिवाय ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Mahamrityunjaya Mantra (महामृत्युंजय मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br>
+              उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय माऽमृतात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Rudra Mantra (रुद्र मंत्र)</h3>
+            <p class="mantra-text">ॐ नमो भगवते रुद्राय ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Shiva Gayatri Mantra (शिव गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ तत्पुरुषाय विद्महे ।<br>
+              महादेवाय धीमहि ।<br>
+              तन्नो रुद्रः प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Mahakal Mantra (महाकाल मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ कालकालाय विद्महे ।<br>
+              कालातीताय धीमहि ।<br>
+              तन्नः कालः प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Shivabhishek Mantra (शिवाभिषेक मंत्र)</h3>
+            <p class="mantra-text">ॐ नमः शिवाय शिवाय नमः ॐ ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Shiva Saral Namavali Mantra (शिव सरल नामावली मंत्र)</h3>
+            <p class="mantra-text">
+              श्री शिवाय नमः ।<br>
+              श्री शंकराय नमः ।<br>
+              श्री महेश्वराय नमः ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Mahadev Forgiveness Mantra (करचरणा मंत्र)</h3>
+            <p class="mantra-text">
+              करचरण कृतं वाक्कायजं कर्मजं वा ।<br>
+              श्रवणनयनजं वा मानसं वापराधं ।<br>
+              विहितमविहितं वा सर्वमेतत्क्षमस्व ।<br>
+              जय जय करुणाब्धे श्रीमहादेव शम्भो ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Karpura Gauram Karunavataram (कर्पूरगौरं करुणावतारं)</h3>
+            <p class="mantra-text">
+              कर्पूरगौरं करुणावतारं<br>
+              संसारसारं भुजगेन्द्रहारम् ।<br>
+              सदा वसन्तं हृदयारविन्दे<br>
+              भवं भवानीसहितं नमामि ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3) SHRI RAM -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Shri Ram Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Shri Ram Mool Mantra (श्री राम मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ श्रीरामाय नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Shri Ram Tarak Mantra (श्री राम तारक मंत्र)</h3>
+            <p class="mantra-text">
+              राम रामेति रामेति रमे रामे मनोरमे ।<br>
+              सहस्त्रनाम तत्तुल्यं रामनाम वरानने ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Shri Ram Gayatri Mantra (श्री राम गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ दाशरथाय विद्महे ।<br>
+              सीतावल्लभाय धीमहि ।<br>
+              तन्नो रामः प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Shri Ram Dhyan Mantra (श्री राम ध्यान मंत्र)</h3>
+            <p class="mantra-text">
+              ध्यायेदाजानुबाहुं धृतशरधनुषं बद्धपद्मासनस्थं ।<br>
+              पीतं वासो वसानं नवकमलदलस्पर्धिनेत्रं प्रसन्नम् ।<br>
+              वामाङ्कारूढसीतामुखकमलमिलल्लोचनं नीरदाभं ।<br>
+              नानालङ्कारदीप्तं दधतमुरुजटामण्डनं रामचन्द्रम् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Shri Ram Kodand Mantra (श्री राम कोदंड मंत्र)</h3>
+            <p class="mantra-text">
+              कोदण्डहस्तं जनकात्मजाकान्तं<br>
+              पराजिताखिलसुरासुरवृन्दम् ।<br>
+              रामं नमामि रघुवंशशिरोमणिं<br>
+              मुकुन्दं मुकुन्दप्रियभक्तवृन्दम् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Ramaya Rama Bhadraya Mantra (रामाय रामभद्राय मंत्र)</h3>
+            <p class="mantra-text">
+              रामाय रामभद्राय रामचन्द्राय वेधसे ।<br>
+              रघुनाथाय नाथाय सीतायाः पतये नमः ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Mangal Bhavan Amangal Hari (मंगल भवन अमंगल हारी)</h3>
+            <p class="mantra-text">
+              मंगल भवन अमंगल हारी ।<br>
+              द्रवहु सुदसरथ अजिर बिहारी ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4) KRISHNA -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Krishna Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Krishna Mool Mantra (कृष्ण मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ कृष्णाय नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Krishna Kashta Nashak Mantra (कृष्ण कष्ट नाशक मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ कृष्णाय वासुदेवाय हरये परमात्मने ।<br>
+              प्रणतः क्लेशनाशाय गोविंदाय नमो नमः ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Krishna Gayatri Mantra (कृष्ण गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ देवकीनन्दनाय विद्महे ।<br>
+              वासुदेवाय धीमहि ।<br>
+              तन्नो कृष्णः प्रचोदयात् ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 5) GANPATI -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Ganpati Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Ganpati Mool Mantra (गणपति मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ गं गणपतये नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Ganpati Shlok (गणपति श्लोक)</h3>
+            <p class="mantra-text">
+              वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>
+              निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Ganpati Gayatri Mantra (गणपति गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ एकदन्ताय विद्महे ।<br>
+              वक्रतुण्डाय धीमहि ।<br>
+              तन्नो दन्तिः प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Om Shri Ganeshaya Namah (ॐ श्री गणेशाय नमः)</h3>
+            <p class="mantra-text">ॐ श्री गणेशाय नमः ॥</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 6) HANUMAN -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Hanuman Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Hanuman Mool Mantra (हनुमान मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ नमो भगवते हनुमते नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Hanuman Gayatri Mantra (हनुमान गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ आञ्जनेयाय विद्महे ।<br>
+              वायुपुत्राय धीमहि ।<br>
+              तन्नो हनुमान् प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Manojavam Marutatulya Vegam Mantra (मनोजवं मारुततुल्यवेगं मंत्र)</h3>
+            <p class="mantra-text">
+              मनोजवं मारुततुल्यवेगं<br>
+              जितेन्द्रियं बुद्धिमतां वरिष्ठम् ।<br>
+              वातात्मजं वानरयूथमुख्यं<br>
+              श्रीरामदूतं शरणं प्रपद्ये ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Hanumate Rudravataraya Mantra (हनुमते रुद्रावताराय मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ नमो हनुमते रुद्रावताराय<br>
+              सर्वशत्रुसंहारणाय<br>
+              सर्वरोगहराय<br>
+              सर्ववशीकरणाय<br>
+              रामदूताय स्वाहा ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Hanuman Saral Mantra (हनुमान सरल मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ हनुमते नमः ॥<br>
+              ॐ हं हनुमते नमः ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 7) LAKSHMI -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Lakshmi Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Lakshmi Mool Mantra (लक्ष्मी मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ श्रीं महालक्ष्म्यै नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Lakshmi Gayatri Mantra (लक्ष्मी गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ महालक्ष्म्यै च विद्महे ।<br>
+              विष्णुपत्नी च धीमहि ।<br>
+              तन्नो लक्ष्मीः प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Shri Lakshmi Beej Mantra (श्री लक्ष्मी बीज मंत्र)</h3>
+            <p class="mantra-text">ॐ श्रीं श्रीं श्रीं ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Kanakadhara Lakshmi Mantra (कनकधारा लक्ष्मी मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ।<br>
+              श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 8) DURGA -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Durga Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Durga Mool Mantra (दुर्गा मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ दुं दुर्गायै नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Durga Gayatri Mantra (दुर्गा गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ गिरिजायै च विद्महे ।<br>
+              शिवप्रियायै च धीमहि ।<br>
+              तन्नो दुर्गा प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Navarna (Chandi) Mantra (नवर्ण मंत्र)</h3>
+            <p class="mantra-text">ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Sarva Mangala Mangalye Mantra (सर्वमङ्गल माङ्गल्ये मंत्र)</h3>
+            <p class="mantra-text">
+              सर्वमङ्गल माङ्गल्ये<br>
+              शिवे सर्वार्थसाधिके ।<br>
+              शरण्ये त्र्यम्बके गौरी<br>
+              नारायणी नमोऽस्तुते ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 9) SARASWATI -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Saraswati Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Saraswati Mool Mantra (सरस्वती मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ ऐं सरस्वत्यै नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Saraswati Gayatri Mantra (सरस्वती गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ वाग्देव्यै च विद्महे ।<br>
+              ब्रह्मपुत्र्यै च धीमहि ।<br>
+              तन्नो देवी सरस्वती प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Saraswati Vandana Mantra (सरस्वती वन्दना मंत्र)</h3>
+            <p class="mantra-text">
+              सरस्वति नमस्तुभ्यं वरदे कामरूपिणि ।<br>
+              विद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Ya Kundendu Tusharahara Mantra (या कुन्देन्दु तुषारहार मंत्र)</h3>
+            <p class="mantra-text">
+              या कुन्देन्दु तुषारहारधवला या शुभ्रवस्त्रावृता ।<br>
+              या वीणावरदण्डमण्डितकरा या श्वेतपद्मासना ॥<br>
+              या ब्रह्माच्युतशङ्करप्रभृतिभिर्देवैः सदा वन्दिता<br>
+              सा मां पातु सरस्वती भगवती निःशेषजाड्यापहा ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 10) KALI -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Kali Mata Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Kali Mool Mantra (काली मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ क्रीं कालिकायै नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Kali Gayatri Mantra (काली गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ महाकाल्यै च विद्महे ।<br>
+              श्मशानवासिन्यै च धीमहि ।<br>
+              तन्नो काली प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Dakshina Kali Mantra (दक्षिणा काली मंत्र)</h3>
+            <p class="mantra-text">ॐ क्रीं दक्षिणाकालिकायै नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Kali Vandana Mantra (काली वन्दना मंत्र)</h3>
+            <p class="mantra-text">
+              या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता ।<br>
+              नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 11) CHAMUNDA -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" onclick="toggleAccordion(this)">Chamunda Mantras</button>
+        <div class="accordion-content">
+
+          <div class="mantra-block">
+            <h3>Chamunda Mool Mantra (चामुण्डा मूल मंत्र)</h3>
+            <p class="mantra-text">ॐ ऐं ह्रीं क्लीं चामुण्डायै नमः ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Chamunda Gayatri Mantra (चामुण्डा गायत्री मंत्र)</h3>
+            <p class="mantra-text">
+              ॐ चामुण्डायै च विद्महे ।<br>
+              महाकाल्यै च धीमहि ।<br>
+              तन्नो देवी प्रचोदयात् ॥
+            </p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Chamunda Navarna Mantra (चामुण्डा नवर्ण मंत्र)</h3>
+            <p class="mantra-text">ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे ॥</p>
+          </div>
+
+          <div class="mantra-block">
+            <h3>Chamunda Stuti Mantra (चामुण्डा स्तुति मंत्र)</h3>
+            <p class="mantra-text">
+              या देवी सर्वभूतेषु<br>
+              मातृरूपेण संस्थिता ।<br>
+              नमस्तस्यै नमस्तस्यै<br>
+              नमस्तस्यै नमो नमः ॥
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      function toggleAccordion(button) {
+        const content = button.nextElementSibling;
+
+        // Close other sections
+        document.querySelectorAll('.accordion-content').forEach(c => {
+          if (c !== content) {
+            c.style.maxHeight = null;
+            c.classList.remove('open');
+          }
+        });
+
+        // Toggle this section
+        if (content.classList.contains('open')) {
+          content.style.maxHeight = null;
+          content.classList.remove('open');
+        } else {
+          content.classList.add('open');
+          content.style.maxHeight = content.scrollHeight + "px";
+          button.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    </script>
+
+  </main>
+</div>
+
+<!-- SOCIAL ICONS -->
+<div class="social-icons">
+  <a href="#">📷</a>
+  <a href="#">▶️</a>
+</div>
+
+</body>
+</html>

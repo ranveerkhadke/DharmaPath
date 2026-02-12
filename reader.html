@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DharmaPath Reader</title>
+  <link rel="stylesheet" href="reader.css" />
+
+  <!-- PDF.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-title">DharmaPath</span>
+  </div>
+
+  <div class="top-actions">
+    <button id="btnDownload" class="icon-btn" title="Download">⬇️</button>
+    <button id="btnFullscreen" class="icon-btn" title="Fullscreen">⛶</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="left">
+    <h2 class="book-title" id="bookTitle"></h2>
+    <div class="adhyay-list" id="adhyayList"></div>
+  </aside>
+
+  <!-- PDF VIEW -->
+  <main class="center">
+    <div class="viewer">
+      <canvas id="pdfCanvas"></canvas>
+      <div id="loading" class="loading">Loading…</div>
+    </div>
+  </main>
+
+</div>
+
+<!-- BOTTOM BAR -->
+<footer class="bottombar">
+  <button id="prevPage" class="nav-btn">◀</button>
+
+  <div class="pageinfo">
+    <input id="pageNumber" type="number" min="1" value="1"/>
+    <span id="pageCount">/ 0</span>
+  </div>
+
+  <input id="pageSlider" type="range" min="1" max="1" value="1"/>
+
+  <div class="zoom">
+    <button id="zoomOut" class="nav-btn">−</button>
+    <span id="zoomLabel">100%</span>
+    <button id="zoomIn" class="nav-btn">+</button>
+  </div>
+
+  <button id="nextPage" class="nav-btn">▶</button>
+</footer>
+
+<script>
+/* ===============================
+   1) UNIVERSAL BOOK SYSTEM
+================================ */
+const params = new URLSearchParams(window.location.search);
+// ✅ DIRECT PDF MODE (for Stotras / Chalisa)
+const directPdf = params.get("pdf")
+  ? decodeURIComponent(params.get("pdf"))
+  : null;
+// ✅ FIX 1: trim() + lowercase for safe matching
+const bookKey = (params.get("book") || "gita").trim().toLowerCase();
+
+// ✅ Mahabharat = 6 parts keys: mb1..mb6
+// ⚠️ Make sure your files are exactly:
+// pdf/mahabharat_1.pdf ... pdf/mahabharat_6.pdf
+const BOOKS = {
+  gita: {
+    file: "pdf/gita.pdf",
+    downloadName: "gita.pdf",
+    title: "भगवद्गीता • गीता-प्रेस",
+    startPage: 1,
+    sections: [
+      { name: "अध्याय 1 : अर्जुनविषादयोग", page: 13 },
+      { name: "अध्याय 2 : सांख्ययोग", page: 25 },
+      { name: "अध्याय 3 : कर्मयोग", page: 47 },
+      { name: "अध्याय 4 : ज्ञानकर्मसंन्यासयोग", page: 61 },
+      { name: "अध्याय 5 : कर्मसंन्यासयोग", page: 74 },
+      { name: "अध्याय 6 : आत्मसंयमयोग", page: 83 },
+      { name: "अध्याय 7 : ज्ञानविज्ञानयोग", page: 98 },
+      { name: "अध्याय 8 : अक्षरब्रह्मयोग", page: 107 },
+      { name: "अध्याय 9 : राजविद्याराजगुह्ययोग", page: 117 },
+      { name: "अध्याय 10 : विभूतियोग", page: 128 },
+      { name: "अध्याय 11 : विश्वरूपदर्शनयोग", page: 140 },
+      { name: "अध्याय 12 : भक्तियोग", page: 161 },
+      { name: "अध्याय 13 : क्षेत्र-क्षेत्रज्ञविभागयोग", page: 168 },
+      { name: "अध्याय 14 : गुणत्रयविभागयोग", page: 180 },
+      { name: "अध्याय 15 : पुरुषोत्तमयोग", page: 190 },
+      { name: "अध्याय 16 : दैवासुरसम्पद्विभागयोग", page: 200 },
+      { name: "अध्याय 17 : श्रद्धात्रयविभागयोग", page: 208 },
+      { name: "अध्याय 18 : मोक्षसंन्यासयोग", page: 217 }
+    ]
+  },
+
+  ramayan: {
+    file: "pdf/ramayan.pdf",
+    downloadName: "ramayan.pdf",
+    title: "वाल्मीकि रामायण • गीता-प्रेस",
+    startPage: 1,
+    sections: [
+      { name: "बालकाण्ड", page: 64 },
+      { name: "अयोध्याकाण्ड", page: 240 },
+      { name: "अरण्यकाण्ड", page: 545 },
+      { name: "किष्किन्धाकाण्ड", page: 719 },
+      { name: "सुन्दरकाण्ड", page: 891 },
+      { name: "युद्धकाण्ड", page: 1081 },
+      { name: "उत्तरकाण्ड", page: 1458 }
+    ]
+  },
+
+  // ✅ Mahabharat Split into 6 Parts
+  mb1: {
+    file: "pdf/mahabharat_1.pdf",
+    downloadName: "mahabharat_1.pdf",
+    title: "महाभारत • प्रथम खंड",
+    startPage: 27,
+    sections: [
+      { name: "आदि पर्व", page: 27 },
+      { name: "सभा पर्व", page: 1603 }
+    ]
+  },
+
+  mb2: {
+    file: "pdf/mahabharat_2.pdf",
+    downloadName: "mahabharat_2.pdf",
+    title: "महाभारत • द्वितीय खंड",
+    startPage: 28,
+    sections: [
+      { name: "वन पर्व", page: 28 },
+      { name: "विराट पर्व", page: 2122 }
+    ]
+  },
+
+  mb3: {
+    file: "pdf/mahabharat_3.pdf",
+    downloadName: "mahabharat_3.pdf",
+    title: "महाभारत • तृतीय खंड",
+    startPage: 24,
+    sections: [
+      { name: "उद्योग पर्व", page: 24 },
+      { name: "भीष्म पर्व", page: 1229 }
+    ]
+  },
+
+  mb4: {
+    file: "pdf/mahabharat_4.pdf",
+    downloadName: "mahabharat_4.pdf",
+    title: "महाभारत • चतुर्थ खंड",
+    startPage: 33,
+    sections: [
+      { name: "द्रोण पर्व", page: 33 },
+      { name: "कर्ण पर्व", page: 1586 },
+      { name: "शल्य पर्व", page: 2430 },
+      { name: "सौप्तिक पर्व", page: 2974 },
+      { name: "स्त्री पर्व", page: 3100 }
+    ]
+  },
+
+  mb5: {
+    file: "pdf/mahabharat_5.pdf",
+    downloadName: "mahabharat_5.pdf",
+    title: "महाभारत • पंचम खंड (शान्ति पर्व)",
+    startPage: 1,
+    sections: [
+      { name: "शान्ति पर्व", page: 1 }
+    ]
+  },
+
+  mb6: {
+    file: "pdf/mahabharat_6.pdf",
+    downloadName: "mahabharat_6.pdf",
+    title: "महाभारत • षष्ठ खंड",
+    startPage: 25,
+    sections: [
+      { name: "अनुशासन पर्व", page: 25 },
+      { name: "अश्वमेध पर्व", page: 1567 },
+      { name: "आश्रमवासिक पर्व", page: 2243 },
+      { name: "मौसल पर्व", page: 2434 },
+      { name: "महाप्रस्थानिक पर्व", page: 2488 },
+      { name: "स्वर्गारोहण पर्व", page: 2507 }
+    ]
+  },
+
+  bhagwat: {
+    file: "pdf/bhagwat.pdf",
+    downloadName: "bhagwat.pdf",
+    title: "श्रीमद्भागवत पुराण • गीता-प्रेस",
+    startPage: 79,
+    sections: [
+      { name: "भगवत माहात्म्य", page: 79 },
+      { name: "स्कन्ध 1", page: 155 },
+      { name: "स्कन्ध 2", page: 316 },
+      { name: "स्कन्ध 3", page: 399 },
+      { name: "स्कन्ध 4", page: 669 },
+      { name: "स्कन्ध 5", page: 937 },
+      { name: "स्कन्ध 6", page: 1099 },
+      { name: "स्कन्ध 7", page: 1338 },
+      { name: "स्कन्ध 8", page: 1425 },
+      { name: "श्रीमद्भागवत आरती", page: 1616 }
+    ]
+  },
+
+  rigved: {
+    file: "pdf/rigved.pdf",
+    downloadName: "rigved.pdf",
+    title: "ऋग्वेद • गीता-प्रेस",
+    startPage: 1,
+    sections: [
+      { name: "मुख्य पृष्ठ", page: 1 },
+      { name: "अपनी बात", page: 4 },
+      { name: "विषय सूची", page: 8 },
+      { name: "मंडल 1", page: 155 },
+      { name: "मंडल 2", page: 491 },
+      { name: "मंडल 3", page: 567 },
+      { name: "मंडल 4", page: 672 },
+      { name: "मंडल 5", page: 771 },
+      { name: "मंडल 6", page: 894 },
+      { name: "मंडल 7", page: 1021 },
+      { name: "मंडल 8", page: 1164 },
+      { name: "मंडल 9", page: 1392 },
+      { name: "मंडल 10", page: 1553 }
+    ]
+  },
+
+  manusmriti: {
+    file: "pdf/manusmriti.pdf",
+    downloadName: "manusmriti.pdf",
+    title: "मनुस्मृति • गीता-प्रेस",
+    startPage: 1,
+    sections: [
+      { name: "मुख्य पृष्ठ", page: 1 },
+      { name: "विषय-सूचीपत्र", page: 3 },
+      { name: "भूमिका", page: 38 },
+      { name: "अध्याय 1", page: 45 },
+      { name: "अध्याय 2", page: 81 },
+      { name: "अध्याय 3", page: 139 },
+      { name: "अध्याय 4", page: 199 },
+      { name: "अध्याय 5", page: 264 },
+      { name: "अध्याय 6", page: 313 },
+      { name: "अध्याय 7", page: 335 },
+      { name: "अध्याय 8", page: 389 },
+      { name: "अध्याय 9", page: 485 },
+      { name: "अध्याय 10", page: 559 },
+      { name: "अध्याय 11", page: 589 },
+      { name: "अध्याय 12", page: 653 }
+    ]
+  }
+};
+
+const director = params.get("pdf");
+const CURRENT_BOOK = BOOKS[bookKey];
+const PDF_FILE = directPdf ? directpdf :
+CURRENT_BOOK?.file;
+
+/* ===============================
+   2) PDF.js SETUP
+================================ */
+const pdfjsLib = window.pdfjsLib;
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+
+let pdfDoc = null;
+let pageNum = 1;
+let scale = 1.0;
+let rendering = false;
+let pendingPage = null;
+
+const canvas = document.getElementById("pdfCanvas");
+const ctx = canvas.getContext("2d", { alpha: false });
+
+const loadingEl = document.getElementById("loading");
+const pageNumberEl = document.getElementById("pageNumber");
+const pageCountEl = document.getElementById("pageCount");
+const sliderEl = document.getElementById("pageSlider");
+const zoomLabelEl = document.getElementById("zoomLabel");
+
+const sectionList = document.getElementById("adhyayList");
+const bookTitleEl = document.getElementById("bookTitle");
+
+function setLoading(textOrOn) {
+  if (typeof textOrOn === "string") {
+    loadingEl.textContent = textOrOn;
+    loadingEl.style.display = "block";
+    return;
+  }
+  loadingEl.style.display = textOrOn ? "block" : "none";
+  if (textOrOn) loadingEl.textContent = "Loading…";
+}
+
+/* ===============================
+   3) SIDEBAR LIST
+================================ */
+function buildSectionList() {
+  bookTitleEl.innerText = CURRENT_BOOK.title;
+  sectionList.innerHTML = "";
+
+  CURRENT_BOOK.sections.forEach((sec) => {
+    const btn = document.createElement("button");
+    btn.className = "adhyay-item";
+    btn.innerHTML = `<span class="dot">•</span><span class="nm">${sec.name}</span><span class="pnum">${sec.page}</span>`;
+    btn.addEventListener("click", () => goToPage(sec.page));
+    sectionList.appendChild(btn);
+  });
+}
+
+/* ===============================
+   4) RENDER (CRASH-SAFE)
+================================ */
+function queueRender(num) {
+  if (rendering) {
+    pendingPage = num;
+    return;
+  }
+  renderPage(num);
+}
+
+function renderPage(num) {
+  if (!pdfDoc) return;
+
+  rendering = true;
+  setLoading(true);
+
+  pdfDoc.getPage(num).then((page) => {
+    const baseViewport = page.getViewport({ scale: 1 });
+
+    let viewerWidth = document.querySelector(".viewer").clientWidth;
+    if (!viewerWidth || viewerWidth < 200) viewerWidth = 900;
+
+    const fitToWidthScale = viewerWidth / baseViewport.width;
+
+    // ✅ ONLY change for Mahabharat: apply to mb1..mb6
+    const isMahabharatPart = bookKey.startsWith("mb");
+
+    const safeClamp =
+      (isMahabharatPart) ? 1.05 :
+      (bookKey === "manusmriti") ? 1.15 :
+      1.35;
+
+    const finalScale = Math.min(fitToWidthScale * scale, safeClamp);
+
+    let v = page.getViewport({ scale: finalScale });
+
+    // ✅ Manusmriti-only lower maxPixels (extra safety)
+    const maxPixels = (bookKey === "manusmriti") ? 4_500_000 : 6_500_000;
+    const pixels = v.width * v.height;
+
+    if (pixels > maxPixels) {
+      const ratio = Math.sqrt(maxPixels / pixels);
+      v = page.getViewport({ scale: finalScale * ratio });
+    }
+
+    canvas.width = Math.floor(v.width);
+    canvas.height = Math.floor(v.height);
+
+    // ✅ Clear + white background (helps “blank page” cases)
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    return page.render({ canvasContext: ctx, viewport: v }).promise;
+  }).then(() => {
+    rendering = false;
+    setLoading(false);
+
+    pageNumberEl.value = pageNum;
+    sliderEl.value = pageNum;
+
+    if (pendingPage !== null) {
+      const next = pendingPage;
+      pendingPage = null;
+      queueRender(next);
+    }
+  }).catch((err) => {
+    rendering = false;
+    setLoading("Render Error: " + err.message);
+  });
+}
+
+function goToPage(num) {
+  if (!pdfDoc) return;
+  num = parseInt(num, 10);
+  if (Number.isNaN(num)) return;
+
+  if (num < 1) num = 1;
+  if (num > pdfDoc.numPages) num = pdfDoc.numPages;
+
+  pageNum = num;
+  queueRender(pageNum);
+}
+
+/* ===============================
+   5) CONTROLS
+================================ */
+document.getElementById("prevPage").addEventListener("click", () => goToPage(pageNum - 1));
+document.getElementById("nextPage").addEventListener("click", () => goToPage(pageNum + 1));
+
+pageNumberEl.addEventListener("change", () => goToPage(pageNumberEl.value));
+sliderEl.addEventListener("input", () => goToPage(sliderEl.value));
+
+document.getElementById("zoomIn").addEventListener("click", () => {
+  scale = Math.min(scale + 0.1, 2.0);
+  zoomLabelEl.textContent = Math.round(scale * 100) + "%";
+  queueRender(pageNum);
+});
+
+document.getElementById("zoomOut").addEventListener("click", () => {
+  scale = Math.max(scale - 0.1, 0.6);
+  zoomLabelEl.textContent = Math.round(scale * 100) + "%";
+  queueRender(pageNum);
+});
+
+document.getElementById("btnDownload").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = PDF_FILE;
+  a.download = CURRENT_BOOK.downloadName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
+
+document.getElementById("btnFullscreen").addEventListener("click", () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+});
+
+window.addEventListener("resize", () => {
+  if (pdfDoc) queueRender(pageNum);
+});
+
+/* ===============================
+   6) LOAD PDF
+================================ */
+buildSectionList();
+setLoading("Loading PDF…");
+
+// ✅ Manusmriti-only getDocument option (fix font/render issue)
+// ✅ PLUS: Manusmriti-only stream/range disable (fix blank in Chrome)
+const loadConfig =
+  (bookKey === "manusmriti")
+    ? {
+        url: PDF_FILE,
+        disableFontFace: true,
+        disableAutoFetch: true,
+        disableStream: true,
+        disableRange: true
+      }
+    : { url: PDF_FILE };
+
+pdfjsLib.getDocument(loadConfig).promise.then((doc) => {
+  pdfDoc = doc;
+
+  pageCountEl.textContent = "/ " + pdfDoc.numPages;
+  sliderEl.max = pdfDoc.numPages;
+  sliderEl.min = 1;
+
+  zoomLabelEl.textContent = "100%";
+
+  const start = CURRENT_BOOK.startPage || 1;
+
+  // ✅ ONLY change for Mahabharat: delay applies to mb1..mb6
+  const isMahabharatPart = bookKey.startsWith("mb");
+  setTimeout(() => goToPage(start), (isMahabharatPart ? 700 : 0));
+}).catch((err) => {
+  setLoading("PDF load error: " + err.message);
+});
+</script>
+
+</body>
+</html>

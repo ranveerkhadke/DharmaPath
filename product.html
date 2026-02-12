@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DharmaPath - Product</title>
+
+  <!-- Main Site CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Product Page CSS -->
+  <link rel="stylesheet" href="product.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <img src="images/om.png" class="om-icon" alt="Om Logo">
+    <span class="site-name">DHARMAPATH</span>
+  </div>
+
+  <div class="icons">
+    <span>🛒</span>
+  </div>
+</header>
+
+<!-- ORANGE LINE -->
+<div class="top-line"></div>
+
+<!-- MAIN LAYOUT -->
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="index.html">🏠 Home</a>
+    <a href="library.html">📚 Library</a>
+    <a href="mantras.html">📿 Mantras</a>
+    <a href="stotras.html">🕉️ Stotras & Chalisa</a>
+    <a class="active" href="store.html">⚔️ Yoddha Store</a>
+    <a href="more.html">☰ More</a>
+  </aside>
+
+  <!-- VERTICAL LINE -->
+  <div class="side-line"></div>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <div class="product-wrap">
+
+      <!-- IMAGE -->
+      <div class="product-image-box">
+        <img id="pImage" src="" alt="Product Image" class="product-image">
+      </div>
+
+      <!-- DETAILS -->
+      <div class="product-details">
+
+        <h1 id="pName" class="product-title"></h1>
+        <div id="pPrice" class="product-price"></div>
+        <p id="pDesc" class="product-description"></p>
+
+        <div id="pLegal" class="legal-note" style="display:none;">
+          <strong>Legal Note:</strong>
+          <span id="pLegalText"></span>
+        </div>
+
+        <div id="pWarn" class="warning-note" style="display:none;">
+          <strong>Warning:</strong>
+          <span id="pWarnText"></span>
+        </div>
+
+        <button id="pBuy" class="buy-btn" type="button">Buy Now</button>
+
+        <a href="store.html" class="back-link">← Back to Store</a>
+
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- SOCIAL ICONS -->
+<div class="social-icons">
+  <a href="#">📷</a>
+  <a href="#">▶️</a>
+</div>
+
+<!-- PRODUCT DATABASE (must load before loader) -->
+<script src="products.js"></script>
+
+<!-- DYNAMIC PRODUCT LOADER -->
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  // SAFETY: ensure products.js loaded and id exists
+  if (!id || typeof window.PRODUCTS === "undefined" || !window.PRODUCTS[id]) {
+    // Show a simple error for debugging instead of silent redirect
+    document.querySelector(".content").innerHTML =
+      "<div style='padding:20px; font-weight:700;'>Product not found or products.js not loaded. Go back to <a href=\"store.html\">Store</a>.</div>";
+  } else {
+    const product = window.PRODUCTS[id];
+
+    // Fill product
+    document.getElementById("pImage").src = product.image;
+    document.getElementById("pImage").alt = product.name;
+
+    document.getElementById("pName").textContent = product.name;
+    document.getElementById("pPrice").textContent = "₹" + product.price;
+    document.getElementById("pDesc").textContent = product.description;
+
+    // Legal note
+    if (product.legalNote && product.legalNote.trim() !== "") {
+      document.getElementById("pLegalText").textContent = product.legalNote;
+      document.getElementById("pLegal").style.display = "block";
+    } else {
+      document.getElementById("pLegal").style.display = "none";
+    }
+
+    // Warning
+    if (product.warning && product.warning.trim() !== "") {
+      document.getElementById("pWarnText").textContent = product.warning;
+      document.getElementById("pWarn").style.display = "block";
+    } else {
+      document.getElementById("pWarn").style.display = "none";
+    }
+
+    // Buy (login later)
+    document.getElementById("pBuy").addEventListener("click", function () {
+      alert("Login required to buy. (Login system will be added next)");
+    });
+  }
+</script>
+
+</body>
+</html>

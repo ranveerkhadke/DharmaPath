@@ -1,0 +1,334 @@
+.mantras-page {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 16px;
+}
+
+.mantras-title {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+/* Accordion Header */
+.accordion-header {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.15);
+  padding: 16px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+/* Accordion Content */
+.accordion-content {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s ease;
+  margin-top: 10px;
+}
+
+/* Mantra Blocks */
+.mantra-block {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.mantra-block h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* BIG readable mantra text */
+.mantra-text {
+  font-size: 22px;
+  line-height: 2;
+  margin: 0;
+}
+.mantras-title{
+  text-align: center;
+}
+/* ===== Page look (same vibe as your index screenshot) ===== */
+body{
+  margin: 0;
+  background: #f7e6cf; /* light beige like your site */
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.dp-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: #f7e6cf;
+}
+
+.dp-logo{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dp-om{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dp-title{
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #111;
+}
+
+.dp-cart{
+  font-size: 20px;
+  color: #111;
+}
+
+/* Orange line */
+.dp-topline{
+  height: 3px;
+  background: #ff7a00;
+}
+
+/* Layout */
+.dp-layout{
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+/* Sidebar */
+.dp-sidebar{
+  width: 250px;
+  padding: 18px 0;
+  border-right: 2px solid #ff7a00;
+}
+
+.dp-link{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: #111;
+  font-size: 16px;
+}
+
+.dp-link i{
+  width: 18px;
+}
+
+.dp-link:hover{
+  background: rgba(0,0,0,0.04);
+}
+
+.dp-link.active{
+  color: #ff7a00;
+  font-weight: 700;
+}
+
+/* Content area */
+.dp-content{
+  flex: 1;
+  padding: 28px 24px;
+}
+
+/* ===== Mantras content styles ===== */
+.mantras-title{
+  text-align: center;
+  font-size: 40px;
+  margin: 20px 0 20px;
+  color: #111;
+}
+
+/* Accordion */
+.accordion-item{
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.accordion-header{
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.15);
+  padding: 16px 18px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-header.open{
+  border-color: rgba(255,122,0,0.7);
+}
+
+.acc-arrow{
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.accordion-content{
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s ease;
+  margin-top: 12px;
+}
+
+/* Mantra Blocks */
+.mantra-block{
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.mantra-block h3{
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.mantra-text{
+  font-size: 24px;     /* BIG readable */
+  line-height: 2;
+  margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 850px){
+  .dp-layout{ flex-direction: column; }
+  .dp-sidebar{
+    width: 100%;
+    border-right: none;
+    border-bottom: 2px solid #ff7a00;
+  }
+}
+.mantras-title{
+  text-align:center;
+  font-size:40px;
+  margin:20px 0;
+  font-weight:800;
+}
+
+.accordion{
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.accordion-item{ margin-bottom: 14px; }
+
+.accordion-header{
+  width:100%;
+  text-align:left;
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.15);
+  padding:16px 18px;
+  font-size:20px;
+  font-weight:700;
+  cursor:pointer;
+  border-radius:14px;
+}
+
+.accordion-content{
+  overflow:hidden;
+  max-height:0;
+  transition:max-height 0.4s ease;
+  margin-top:10px;
+}
+
+.mantra-block{
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.08);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:14px;
+}
+
+.mantra-block h3{
+  margin:0 0 10px;
+  font-size:20px;
+}
+
+.mantra-text{
+  margin:0;
+  font-size:24px;
+  line-height:2;
+  font-weight:800; /* ✅ Sanskrit bold */
+}
+/* Fix OM logo size in header */
+.dp-om{
+  width: 45px !important;
+  height: 45px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  display: inline-block;
+}
+.mantras-title{
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 18px;
+}
+
+/* Accordion */
+.accordion{
+  max-width: 980px;
+}
+
+.accordion-item{
+  margin-bottom: 12px;
+}
+
+.accordion-header{
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #f0d5b5;
+  padding: 14px 14px;
+  cursor: pointer;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.accordion-content{
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s ease;
+  margin-top: 10px;
+}
+
+/* Mantra cards */
+.mantra-block{
+  background: #fff;
+  border: 1px solid #f0d5b5;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.mantra-block h3{
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+/* ✅ Sanskrit text bold + big */
+.mantra-text{
+  font-size: 20px;
+  line-height: 1.9;
+  font-weight: 800;
+  color: #111;
+}

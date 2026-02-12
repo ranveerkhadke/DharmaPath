@@ -1,0 +1,360 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #fdebd3; color: #222; }
+
+.topbar{
+  height: 64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 18px;
+  background:#f7dfc4;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.brand-title{
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.top-actions{ display:flex; gap:10px; }
+.icon-btn{
+  border:none; background:transparent;
+  font-size: 22px;
+  cursor:pointer;
+}
+
+.layout{
+  display:flex;
+  height: calc(100vh - 64px - 70px);
+}
+
+/* LEFT */
+.left{
+  width: 340px;
+  background: #f7dfc4;
+  border-right:1px solid rgba(0,0,0,0.08);
+  padding: 16px;
+  overflow:auto;
+}
+
+.book-title{
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.adhyay-list{ display:flex; flex-direction:column; gap: 6px; }
+
+.adhyay-item{
+  width:100%;
+  text-align:left;
+  border:none;
+  background: transparent;
+  padding: 10px 10px;
+  border-radius: 10px;
+  cursor:pointer;
+  font-size: 15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.adhyay-item:hover{
+  background: rgba(255,106,0,0.12);
+}
+
+.dot{ margin-right: 8px; }
+.pnum{
+  opacity: 0.75;
+  font-weight: 700;
+}
+
+/* CENTER */
+.center{
+  flex:1;
+  padding: 14px;
+  overflow:auto;
+}
+
+.viewer{
+  position: relative;
+  background:#fff;
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 300px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+#pdfCanvas{
+  display:block;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.loading{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+
+/* BOTTOM BAR */
+.bottombar{
+  height: 70px;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:#fdebd3;
+  border-top:1px solid rgba(0,0,0,0.12);
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  padding: 0 14px;
+}
+
+.nav-btn{
+  border:none;
+  background:#f7dfc4;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor:pointer;
+  font-size: 16px;
+}
+
+.pageinfo{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  background:#fff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+#pageNumber{
+  width: 70px;
+  padding: 6px 8px;
+  border:1px solid rgba(0,0,0,0.15);
+  border-radius: 8px;
+}
+
+#pageSlider{
+  flex: 1;
+}
+
+.zoom{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+}
+
+#zoomLabel{ width: 54px; text-align:center; font-weight: 700; }
+
+/* Mobile */
+@media (max-width: 900px){
+  .left{ display:none; }
+  .layout{ height: calc(100vh - 64px - 70px); }
+}
+/* ============================
+   GLOBAL
+============================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fdebd3;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ============================
+   TOPBAR
+============================ */
+.topbar {
+  height: 55px;
+  background: #fdebd3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  border-bottom: 2px solid orange;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff6a00;
+}
+
+.icon-btn {
+  border: none;
+  background: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  margin-left: 10px;
+}
+
+/* ============================
+   MAIN LAYOUT
+============================ */
+.layout {
+  display: flex;
+  height: calc(100vh - 110px);
+}
+
+/* ============================
+   LEFT SIDEBAR
+============================ */
+.left {
+  width: 260px;
+  background: #fff3e0;
+  border-right: 2px solid orange;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.book-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #ff6a00;
+}
+
+.adhyay-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: white;
+  font-size: 14px;
+}
+
+.adhyay-item:hover {
+  background: orange;
+  color: white;
+}
+
+/* ============================
+   PDF VIEW AREA
+============================ */
+.center {
+  flex: 1;
+  overflow: auto;
+  background: #fdebd3;
+}
+
+.viewer {
+  width: 100%;
+  min-height: 100%;
+  padding: 20px;
+  text-align: center;
+}
+
+canvas {
+  display: block;
+  margin: auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Loading text */
+.loading {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff6a00;
+}
+
+/* ============================
+   BOTTOM BAR
+============================ */
+.bottombar {
+  height: 55px;
+  background: #fdebd3;
+  border-top: 2px solid orange;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px;
+}
+
+.nav-btn {
+  border: none;
+  padding: 8px 12px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  background: white;
+}
+
+.nav-btn:hover {
+  background: orange;
+  color: white;
+}
+
+.pageinfo input {
+  width: 60px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#pageSlider {
+  width: 200px;
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================
+   RESPONSIVE (Mobile)
+============================ */
+@media (max-width: 768px) {
+  .left {
+    display: none;
+  }
+
+  #pageSlider {
+    width: 120px;
+  }
+}
+.pnum {
+  float: right;
+  font-weight: bold;
+  color: #333;
+}
+/* Keep sidebar button text + page number visible */
+.adhyay-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.adhyay-item .nm{
+  flex:1;
+  text-align:left;
+}
+
+.adhyay-item .pnum{
+  min-width:60px;
+  text-align:right;
+  font-weight:700;
+  opacity:0.9;
+}

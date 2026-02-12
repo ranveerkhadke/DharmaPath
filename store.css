@@ -1,0 +1,222 @@
+/* STORE ONLY (does not touch header/sidebar) */
+.store-wrap{
+  width: 100%;
+  padding: 12px;
+}
+
+/* HERO */
+.store-hero{
+  background: #ff7300;
+  border-radius: 16px;
+  padding: 26px 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 16px;
+}
+
+/* Center the hero text */
+.store-hero .hero-left{
+  text-align: center;
+}
+
+.store-title{
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.store-subtitle{
+  margin: 0 0 12px;
+  color: rgba(255,255,255,0.85);
+  font-size: 16px;
+}
+
+.store-btn{
+  display: inline-block;
+  padding: 10px 16px;
+  background: #ffffff;
+  color: #111;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 800;
+  border: 1px solid rgba(0,0,0,0.2);
+}
+
+/* CATEGORIES */
+.store-categories{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.cat-card{
+  display: block;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 14px;
+  padding: 14px;
+  text-decoration: none;
+  color: #111;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.cat-card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(255,106,0,0.55);
+}
+
+.cat-card h3{
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.cat-card p{
+  margin: 0;
+  opacity: 0.75;
+  font-size: 14px;
+}
+
+/* SECTION TITLE */
+.ys-sec{
+  margin-top: 18px;
+}
+
+.ys-sec h2{
+  margin: 0 0 12px;
+  padding-left: 10px;
+  border-left: 4px solid #ff6a00;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* PRODUCT GRID */
+.ys-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+/* PRODUCT CARD */
+.ys-card{
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+  transition: transform .15s ease;
+}
+
+.ys-card:hover{
+  transform: translateY(-2px);
+}
+
+.ys-img{
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  background: #f5f5f5;
+  border-radius: 12px;
+  display: block;
+
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #f2f2f2;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.ys-card h3{
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.ys-price{
+  margin: 0 0 6px;
+  font-weight: 900;
+}
+
+.ys-note{
+  margin: 0 0 12px;
+  font-size: 13px;
+  opacity: 0.75;
+  line-height: 1.35;
+}
+
+/* BUTTON */
+.ys-buy{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.18);
+  background: #111111;
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.ys-buy:hover{
+  background: #ff6a00;
+  color: #111111;
+}
+
+/* DHARMA NOTE */
+.store-note{
+  margin-top: 18px;
+  background: rgba(255,106,0,0.10);
+  border: 1px solid rgba(255,106,0,0.25);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.store-note p{
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px){
+  .store-categories{
+    grid-template-columns: 1fr;
+  }
+  .ys-grid{
+    grid-template-columns: 1fr;
+  }
+  .ys-img{
+    height: 200px;
+  }
+}
+/* --- FIX: keep "View Product" button inside product card --- */
+.ys-card,
+.product-card{
+  position: relative;
+  overflow: hidden;
+}
+.ys-buy,
+.buy-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 170px;
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* If your button was absolutely positioned somewhere, cancel it */
+.ys-buy,
+.buy-btn{
+  position: static !important;
+  right: auto !important;
+  left: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+}

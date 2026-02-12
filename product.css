@@ -1,0 +1,207 @@
+/* ============================
+   PRODUCT PAGE – YODDHA STYLE
+   Professional Balanced Design
+   ============================ */
+
+.product-wrap{
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 20px 10px 40px;
+}
+
+/* IMAGE BOX */
+.product-image-box{
+  background: #111;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.product-image{
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #f5f5f5;
+  padding: 10px;
+}
+
+/* TITLE */
+.product-title{
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* PRICE */
+.product-price{
+  text-align: center;
+  font-size: 26px;
+  font-weight: 900;
+  color: #ff6a00;
+  margin-bottom: 20px;
+}
+
+/* DESCRIPTION */
+.product-description{
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* LEGAL NOTE */
+.legal-note{
+  background: rgba(255,106,0,0.08);
+  border-left: 4px solid #ff6a00;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* WARNING NOTE */
+.warning-note{
+  background: rgba(0,0,0,0.05);
+  border-left: 4px solid #111;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* BUY BUTTON */
+.buy-btn{
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: #111;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-bottom: 18px;
+}
+
+.buy-btn:hover{
+  background: #ff6a00;
+  color: #111;
+}
+
+/* BACK LINK */
+.back-link{
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: #111;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.back-link:hover{
+  color: #ff6a00;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px){
+  .product-wrap{
+    padding: 15px;
+  }
+
+  .product-title{
+    font-size: 24px;
+  }
+
+  .product-price{
+    font-size: 22px;
+  }
+}
+/* === Product Enhancements (Zoom + Qty + Cart) === */
+
+.product-wrap {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.product-image-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.product-image {
+  width: 100%;
+  max-width: 520px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: transform 0.25s ease;
+  cursor: zoom-in;
+}
+
+.product-image:hover {
+  transform: scale(1.06);
+}
+
+.buy-row {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.6);
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.qty-btn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: #222;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.qty-input {
+  width: 70px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.18);
+  text-align: center;
+  font-weight: 700;
+  outline: none;
+}
+
+.cart-btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 14px;
+  background: #ff8a00;
+  color: #111;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cart-btn:hover {
+  filter: brightness(0.95);
+}
